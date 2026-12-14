@@ -18,7 +18,7 @@ upstream entrypoint copies WordPress into the document root when the
 container first starts.
 
 ```dockerfile
-FROM cedyrn/wordpress-parent:7.1.3-php8.4
+FROM cedyrn/wordpress-parent:7.1.5-php8.4
 COPY wp-content/plugins /usr/src/wordpress/wp-content/plugins/
 ```
 
@@ -31,12 +31,12 @@ root. Here `installer-paths` in `composer.json` puts plugins in
 `wp-content/plugins/`:
 
 ```dockerfile
-FROM cedyrn/wordpress-parent:7.1.3-php8.4 AS composer
+FROM cedyrn/wordpress-parent:7.1.5-php8.4 AS composer
 WORKDIR /build
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --prefer-dist --no-interaction --no-progress
 
-FROM cedyrn/wordpress-parent:7.1.3-php8.4
+FROM cedyrn/wordpress-parent:7.1.5-php8.4
 COPY --from=composer /build/wp-content/plugins /usr/src/wordpress/wp-content/plugins/
 ```
 
@@ -44,10 +44,10 @@ COPY --from=composer /build/wp-content/plugins /usr/src/wordpress/wp-content/plu
 
 | Tag | Example | Updates |
 | --- | --- | --- |
-| `<wordpress>-php<php>` | `7.1.3-php8.4` | Debian updates, and PHP patch releases when upstream ships them |
+| `<wordpress>-php<php>` | `7.1.5-php8.4` | Debian updates, and PHP patch releases when upstream ships them |
 | `<wordpress minor>-php<php>` | `7.1-php8.4` | Also WordPress patch releases |
 
-Use the exact tag (`7.1.3-php8.4`) in apps, so the WordPress version only
+Use the exact tag (`7.1.5-php8.4`) in apps, so the WordPress version only
 changes when the app changes it. Images are rebuilt weekly, so either tag
 picks up those fixes when the app rebuilds.
 
@@ -55,7 +55,8 @@ Current builds:
 
 | WordPress | PHP 8.4 | PHP 8.5 |
 | --- | --- | --- |
-| 7.1.3 | `7.1.3-php8.4`, `7.1-php8.4` | `7.1.3-php8.5`, `7.1-php8.5` |
+| 7.1.5 | `7.1.5-php8.4`, `7.1-php8.4` | `7.1.5-php8.5`, `7.1-php8.5` |
+| 7.2.0 | `7.2.0-php8.4`, `7.2-php8.4` | `7.2.0-php8.5`, `7.2-php8.5` |
 
 Tags that are no longer built stay on Docker Hub without updates until they
 are deleted. These include versions that have been dropped (such as

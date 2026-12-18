@@ -53,13 +53,13 @@ picks up those fixes when the app rebuilds.
 
 Current builds:
 
-| WordPress | PHP 8.4 | PHP 8.5 |
-| --- | --- | --- |
-| 7.2.0 | `7.2.0-php8.4`, `7.2-php8.4` | `7.2.0-php8.5`, `7.2-php8.5` |
+| WordPress | PHP 8.5 |
+| --- | --- |
+| 7.2.0 | `7.2.0-php8.5`, `7.2-php8.5` |
 
 Tags that are no longer built stay on Docker Hub without updates until they
 are deleted. These include versions that have been dropped (such as
-`7.0.4-php8.4` and the WordPress 7.1 tags) and the legacy tags from before
+`7.0.4-php8.4`, the WordPress 7.1 tags and the PHP 8.4 tags) and the legacy tags from before
 this repository built the images from `versions.json`: `latest`, `7.1-latest`, `7.1-future`,
 `7.0-latest`, `7.0-future`, `6.9-latest` and `6.8-latest`. An image named
 with no tag (`FROM cedyrn/wordpress-parent`) is using `latest`, so apps must
@@ -138,7 +138,7 @@ patch release.
   "wordpress": {
     "7.2": "7.2.0"
   },
-  "php": ["8.4", "8.5"]
+  "php": ["8.5"]
 }
 ```
 

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Prints the images to build as a JSON matrix, from versions.json: one entry
-# per WordPress and PHP version, tagged exactly (7.1.3-php8.4) and by minor
-# version (7.1-php8.4). Used by build.yml and scan.yml.
+# per WordPress and PHP version, tagged exactly (7.2.0-php8.5) and by minor
+# version (7.2-php8.5). Used by build.yml and scan.yml.
 set -eu
 
 cd "$(dirname "$0")/../.."

@@ -18,7 +18,7 @@ upstream entrypoint copies WordPress into the document root when the
 container first starts.
 
 ```dockerfile
-FROM cedyrn/wordpress-parent:7.1.5-php8.4
+FROM cedyrn/wordpress-parent:7.2.0-php8.5
 COPY wp-content/plugins /usr/src/wordpress/wp-content/plugins/
 ```
 
@@ -31,12 +31,12 @@ root. Here `installer-paths` in `composer.json` puts plugins in
 `wp-content/plugins/`:
 
 ```dockerfile
-FROM cedyrn/wordpress-parent:7.1.5-php8.4 AS composer
+FROM cedyrn/wordpress-parent:7.2.0-php8.5 AS composer
 WORKDIR /build
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --prefer-dist --no-interaction --no-progress
 
-FROM cedyrn/wordpress-parent:7.1.5-php8.4
+FROM cedyrn/wordpress-parent:7.2.0-php8.5
 COPY --from=composer /build/wp-content/plugins /usr/src/wordpress/wp-content/plugins/
 ```
 
@@ -44,10 +44,10 @@ COPY --from=composer /build/wp-content/plugins /usr/src/wordpress/wp-content/plu
 
 | Tag | Example | Updates |
 | --- | --- | --- |
-| `<wordpress>-php<php>` | `7.1.5-php8.4` | Debian updates, and PHP patch releases when upstream ships them |
-| `<wordpress minor>-php<php>` | `7.1-php8.4` | Also WordPress patch releases |
+| `<wordpress>-php<php>` | `7.2.0-php8.5` | Debian updates, and PHP patch releases when upstream ships them |
+| `<wordpress minor>-php<php>` | `7.2-php8.5` | Also WordPress patch releases |
 
-Use the exact tag (`7.1.5-php8.4`) in apps, so the WordPress version only
+Use the exact tag (`7.2.0-php8.5`) in apps, so the WordPress version only
 changes when the app changes it. Images are rebuilt weekly, so either tag
 picks up those fixes when the app rebuilds.
 
@@ -59,11 +59,11 @@ Current builds:
 
 Tags that are no longer built stay on Docker Hub without updates until they
 are deleted. These include versions that have been dropped (such as
-`7.0.4-php8.4`, the WordPress 7.1 tags and the PHP 8.4 tags) and the legacy tags from before
-this repository built the images from `versions.json`: `latest`, `7.1-latest`, `7.1-future`,
-`7.0-latest`, `7.0-future`, `6.9-latest` and `6.8-latest`. An image named
-with no tag (`FROM cedyrn/wordpress-parent`) is using `latest`, so apps must
-always name a tag.
+`7.0.4-php8.4`, the WordPress 7.1 tags and the PHP 8.4 tags) and the legacy
+tags from before this repository built the images from `versions.json`:
+`latest`, `7.1-latest`, `7.1-future`, `7.0-latest`, `7.0-future`, `6.9-latest`
+and `6.8-latest`. An image named with no tag (`FROM cedyrn/wordpress-parent`)
+is using `latest`, so apps must always name a tag.
 
 ## Build info
 
@@ -163,7 +163,7 @@ PHP patch releases (and its Debian packages fall further behind) as soon as
 the next minor version is out. Check when upstream last pushed it:
 
 ```sh
-curl -s https://hub.docker.com/v2/repositories/library/wordpress/tags/7.1.3-php8.4-apache | jq -r .tag_last_pushed
+curl -s https://hub.docker.com/v2/repositories/library/wordpress/tags/7.2.0-php8.5-apache | jq -r .tag_last_pushed
 ```
 
 ### Updates
@@ -171,7 +171,7 @@ curl -s https://hub.docker.com/v2/repositories/library/wordpress/tags/7.1.3-php8
 [Renovate](renovate.json) keeps `versions.json` and the GitHub Actions up to
 date through pull requests:
 
-- **WordPress patch releases** (7.1.3 to 7.1.4) are grouped into one PR and
+- **WordPress patch releases** (7.2.0 to 7.2.1) are grouped into one PR and
   auto-merged once `Build result` passes. Each WordPress minor version gets
   its own patch updates.
 - **New WordPress minor and major versions** are not proposed. Add them to
@@ -199,9 +199,9 @@ PHP variant, the build fails and nothing merges. Re-run the check later.
 
 ```sh
 docker build --platform linux/arm64 \
-  --build-arg WORDPRESS_VERSION=7.1.3 --build-arg PHP_VERSION=8.4 \
+  --build-arg WORDPRESS_VERSION=7.2.0 --build-arg PHP_VERSION=8.5 \
   -t wordpress-parent:test .
-tests/smoke-test.sh wordpress-parent:test 7.1.3 8.4
+tests/smoke-test.sh wordpress-parent:test 7.2.0 8.5
 ```
 
 On Apple Silicon, build for `linux/arm64`. An amd64 image under emulation can
@@ -211,7 +211,7 @@ The smoke test checks the WordPress and PHP versions, the PHP extensions
 WordPress needs, `expose_php`, the Apache config and document root, and that
 a PHP page is served with no `X-Powered-By` header, a bare `Server: Apache`
 header and no start-up warnings. The version arguments match exactly or as a
-prefix (`8.4` matches `8.4.27`).
+prefix (`8.5` matches `8.5.1`).
 
 ## Builds
 
@@ -233,8 +233,8 @@ Published images carry [provenance](https://docs.docker.com/build/metadata/attes
 packages. To view them:
 
 ```sh
-docker buildx imagetools inspect cedyrn/wordpress-parent:7.1.3-php8.4 --format '{{json .Provenance}}'
-docker buildx imagetools inspect cedyrn/wordpress-parent:7.1.3-php8.4 --format '{{json .SBOM}}'
+docker buildx imagetools inspect cedyrn/wordpress-parent:7.2.0-php8.5 --format '{{json .Provenance}}'
+docker buildx imagetools inspect cedyrn/wordpress-parent:7.2.0-php8.5 --format '{{json .SBOM}}'
 ```
 
 ## Vulnerability scanning

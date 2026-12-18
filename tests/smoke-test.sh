@@ -1,7 +1,7 @@
 #!/bin/sh
 # Basic checks run against each image before it is pushed.
 # Usage: tests/smoke-test.sh <image> [expected WordPress version] [expected PHP version]
-# Versions match exactly or as a prefix: "7.1" matches 7.1.3, "8.4" matches 8.4.27.
+# Versions match exactly or as a prefix: "7.2" matches 7.2.1, "8.5" matches 8.5.1.
 set -eu
 
 IMAGE=$1

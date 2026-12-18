@@ -43,7 +43,7 @@ jobs:
         with:
           persist-credentials: false
 
-      # The images in versions.json, by name (7.1-php8.4)
+      # The images in versions.json, by name (7.2-php8.5)
       - name: Generate matrix
         id: matrix
         run: |

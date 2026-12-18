@@ -86,6 +86,27 @@ INFO_APACHE=$(run php -r 'echo json_decode(file_get_contents("/etc/wordpress-par
 [ -n "$APACHE_VERSION" ] && [ "$INFO_APACHE" = "$APACHE_VERSION" ] \
   || fail "build info Apache version $INFO_APACHE, apache2 -v says $APACHE_VERSION"
 
+echo "== Amazon RDS certificate authorities"
+# The bundle holds only Amazon RDS CAs, which PHP's OpenSSL can parse
+# shellcheck disable=SC2016 # PHP, not shell
+[ "$(run php -r '
+  $pem = file_get_contents("/usr/local/share/rds-global-bundle.pem");
+  preg_match_all("/-----BEGIN CERTIFICATE-----.+?-----END CERTIFICATE-----/s", $pem, $m);
+  $ok = count($m[0]) > 10;
+  foreach ($m[0] as $c) {
+    $x = openssl_x509_parse($c);
+    $ok = $ok && $x && ($x["subject"]["OU"] ?? "") === "Amazon RDS";
+  }
+  echo $ok ? "ok" : "bad";
+')" = "ok" ] || fail "RDS CA bundle missing or invalid"
+# ...and the CAs are not in the system trust store
+run sh -c '
+  set -e
+  line=$(sed -n 2p /usr/local/share/rds-global-bundle.pem)
+  test -n "$line"
+  ! grep -qxF "$line" /etc/ssl/certs/ca-certificates.crt
+' || fail "RDS CAs are in the system trust store"
+
 echo "== Apache config"
 run apache2ctl -t
 docker run --rm --entrypoint grep "$IMAGE" -Eq "^\s*DocumentRoot $DOCROOT\s*$" \

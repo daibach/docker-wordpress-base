@@ -12,6 +12,9 @@ Each image is the official `wordpress:<version>-php<php>-apache` image with:
 - the `rewrite` and `headers` Apache modules enabled
 - Debian package updates installed at build time
 - [Composer](https://getcomposer.org) and `unzip`
+- the [Amazon RDS certificate authorities](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html)
+  at `/usr/local/share/rds-global-bundle.pem`, for TLS to RDS databases (see
+  [Connecting to Amazon RDS over TLS](#connecting-to-amazon-rds-over-tls))
 
 Apps copy their plugins, themes and other files into `/usr/src/wordpress`. The
 upstream entrypoint copies WordPress into the document root when the
@@ -39,6 +42,21 @@ RUN composer install --no-dev --prefer-dist --no-interaction --no-progress
 FROM cedyrn/wordpress-parent:7.2.0-php8.5
 COPY --from=composer /build/wp-content/plugins /usr/src/wordpress/wp-content/plugins/
 ```
+
+## Connecting to Amazon RDS over TLS
+
+The RDS certificate authorities are at `/usr/local/share/rds-global-bundle.pem`.
+Pass the file as the connection's CA: mysqli's `ssl_set()`, or `ssl-ca` for
+the MariaDB client. PHP only checks the server's certificate when it is given
+a CA. The CAs are deliberately not in the system trust store, so other TLS
+(curl, Composer, outbound APIs) doesn't trust them. The file is downloaded on
+each build, so the weekly build picks up new CAs.
+
+WordPress core has no setting for a CA. Setting `MYSQL_CLIENT_FLAGS` to
+`MYSQLI_CLIENT_SSL` in `wp-config.php` encrypts the connection but doesn't
+check the server's certificate. To check it as well, the app needs a database
+drop-in (`wp-content/db.php`) that calls `ssl_set()` with the bundle before
+connecting.
 
 ## Tags
 

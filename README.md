@@ -55,13 +55,12 @@ Current builds:
 
 | WordPress | PHP 8.4 | PHP 8.5 |
 | --- | --- | --- |
-| 7.1.5 | `7.1.5-php8.4`, `7.1-php8.4` | `7.1.5-php8.5`, `7.1-php8.5` |
 | 7.2.0 | `7.2.0-php8.4`, `7.2-php8.4` | `7.2.0-php8.5`, `7.2-php8.5` |
 
 Tags that are no longer built stay on Docker Hub without updates until they
 are deleted. These include versions that have been dropped (such as
-`7.0.4-php8.4`) and the legacy tags from before this repository built the
-images from `versions.json`: `latest`, `7.1-latest`, `7.1-future`,
+`7.0.4-php8.4` and the WordPress 7.1 tags) and the legacy tags from before
+this repository built the images from `versions.json`: `latest`, `7.1-latest`, `7.1-future`,
 `7.0-latest`, `7.0-future`, `6.9-latest` and `6.8-latest`. An image named
 with no tag (`FROM cedyrn/wordpress-parent`) is using `latest`, so apps must
 always name a tag.
@@ -137,14 +136,14 @@ patch release.
 ```json
 {
   "wordpress": {
-    "7.1": "7.1.3"
+    "7.2": "7.2.0"
   },
   "php": ["8.4", "8.5"]
 }
 ```
 
-To **add a WordPress version**, add a line such as `"7.2": "7.2.0"`. The
-upstream `wordpress:7.2.0-php<php>-apache` tag must exist for every PHP
+To **add a WordPress version**, add a line such as `"7.3": "7.3.0"`. The
+upstream `wordpress:7.3.0-php<php>-apache` tag must exist for every PHP
 version listed.
 
 To **add or drop a PHP version**, change the `php` list.

@@ -53,9 +53,9 @@ picks up those fixes when the app rebuilds.
 
 Current builds:
 
-| WordPress | PHP 8.5 |
-| --- | --- |
-| 7.2.0 | `7.2.0-php8.5`, `7.2-php8.5` |
+| WordPress | PHP 8.5 | PHP 8.6 |
+| --- | --- | --- |
+| 7.2.0 | `7.2.0-php8.5`, `7.2-php8.5` | `7.2.0-php8.6`, `7.2-php8.6` |
 
 Tags that are no longer built stay on Docker Hub without updates until they
 are deleted. These include versions that have been dropped (such as
@@ -138,7 +138,7 @@ patch release.
   "wordpress": {
     "7.2": "7.2.0"
   },
-  "php": ["8.5"]
+  "php": ["8.5", "8.6"]
 }
 ```
 
